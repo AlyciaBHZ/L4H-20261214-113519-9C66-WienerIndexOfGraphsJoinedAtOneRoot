@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-113519-9C66-WienerIndexOfGraphsJoinedAtOneRoot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "f04cb3a8c4d29e6db3811d1356dc746ca36e19eb5b9b8e99ad2edb80e9279095",
+      "source": {
+        "revision": "4b5c59e4269f6a019e2cb4a0e071ffc279bf3ae0",
+        "path": "README.md",
+        "sha256": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f",
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 5, Section 6, rooted gluing formula",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Identify one chosen root in each connected finite simple graph. The result is connected, and its Wiener index is the sum of the component Wiener indices plus, for each component, its root transmission times the number of nonroot vertices in all other components.",
+          "title": "Wiener index of connected graphs joined at one root",
+          "value": "This identifies which terms come from pairs in different blocks."
+        },
+        "zh": {
+          "statement": "将每个有限连通简单图指定的根识别为同一顶点。所得图连通，其维纳指数等于各块的维纳指数之和，再加上每块根的距离和乘以其他块非根顶点的总数。",
+          "title": "在同一根合并连通图后的维纳指数",
+          "value": "这条公式给出位于不同块的顶点对贡献的量。"
+        }
+      }
+    }
+  }
 }
