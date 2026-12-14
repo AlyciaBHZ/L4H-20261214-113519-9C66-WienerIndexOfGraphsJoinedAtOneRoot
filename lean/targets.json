@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "f04cb3a8c4d29e6db3811d1356dc746ca36e19eb5b9b8e99ad2edb80e9279095",
-      "source": {
-        "revision": "4b5c59e4269f6a019e2cb4a0e071ffc279bf3ae0",
-        "path": "README.md",
-        "sha256": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f",
-        "authors": [
-          "Andrey A. Dobrynin"
-        ],
-        "locator": "Page 5, Section 6, rooted gluing formula",
-        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026."
-      },
       "reading": {
         "en": {
           "statement": "Identify one chosen root in each connected finite simple graph. The result is connected, and its Wiener index is the sum of the component Wiener indices plus, for each component, its root transmission times the number of nonroot vertices in all other components.",
@@ -35,7 +23,43 @@
           "title": "在同一根合并连通图后的维纳指数",
           "value": "这条公式给出位于不同块的顶点对贡献的量。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+        "correspondence": {
+          "conclusion": "Identify one chosen root in each connected finite simple graph. The result is connected, and its Wiener index is the sum of the component Wiener indices plus, for each component, its root transmission times the number of nonroot vertices in all other components.",
+          "correspondence": "This identifies which terms come from pairs in different blocks.",
+          "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+          "hypotheses": "The input graphs only share their identified root. The number of nonroot vertices of each input is fixed by its finite type.",
+          "reviewer": "site-review-8ugz7IZ6Uv0Q-d_Zyt71ZlMeFQGAH0xQa8geWjyqngI",
+          "scope": "Page 5, Section 6, rooted gluing formula",
+          "source_statement": "contributions"
+        },
+        "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+        "domains": "Finite simple graphs and integer or natural-number parameters.",
+        "evidence": {
+          "audit_sha256": "aaeb2364cbccd102c1c060188ae618989d6b95bf4015c79733223b05d34d7464",
+          "owner_pull_request": 1,
+          "proposal_sha256": "642637d6747e74220d0b2049478cd89be06a615f3a23970b426f69bed5a41717"
+        },
+        "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+        "preparer": "site-publication-4b5c59e4269f6a019e2cb4a0e071ffc279bf3ae0",
+        "reviewer": "site-review-8ugz7IZ6Uv0Q-d_Zyt71ZlMeFQGAH0xQa8geWjyqngI",
+        "source_sha256": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f",
+        "target_digest": "f04cb3a8c4d29e6db3811d1356dc746ca36e19eb5b9b8e99ad2edb80e9279095"
+      },
+      "source": {
+        "authors": [
+          "Andrey A. Dobrynin"
+        ],
+        "locator": "Page 5, Section 6, rooted gluing formula",
+        "path": "README.md",
+        "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+        "revision": "4b5c59e4269f6a019e2cb4a0e071ffc279bf3ae0",
+        "sha256": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f"
+      },
+      "state": "ready",
+      "target_digest": "f04cb3a8c4d29e6db3811d1356dc746ca36e19eb5b9b8e99ad2edb80e9279095"
     }
   }
 }

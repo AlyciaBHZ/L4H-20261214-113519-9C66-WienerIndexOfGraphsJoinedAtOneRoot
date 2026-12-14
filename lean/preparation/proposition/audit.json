@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零分支时只有一个根，和式为空，仍连通且指数为零",
+      "clause": "source-claim",
+      "conclusion": "要求粘合后连通、各支内部双倍和加交叉项。每支交叉距离要按双倍和乘二",
+      "definitions": "Option 中 none 是各支识别的根，Sigma 保存不同分支的其余顶点",
+      "dependencies": "依赖图距离的根分解。不同分支的路径必经公共根，按每支非根数计对",
+      "hypotheses": "每支是连通简单图，每个分支根都存在。粘合图只识别这些根",
+      "nonvacuity": "取两个仅含边的分支，相识别后为三顶点路径，式八给指数四",
+      "quantifiers": "量化任意有限支数和每支的非根顶点数，允许不同大小",
+      "scope_and_credit": "第五页式八给出一般公式。Lean 保留分支可变大小与交叉系数",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "642637d6747e74220d0b2049478cd89be06a615f3a23970b426f69bed5a41717",
+  "repository": "lean4human/L4H-20261214-113519-9C66-WienerIndexOfGraphsJoinedAtOneRoot",
+  "reviewer_operation": "site-review-8ugz7IZ6Uv0Q-d_Zyt71ZlMeFQGAH0xQa8geWjyqngI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "量化任意有限支数和每支的非根顶点数，允许不同大小。Option 中 none 是各支识别的根，Sigma 保存不同分支的其余顶点。每支是连通简单图，每个分支根都存在。粘合图只识别这些根。要求粘合后连通、各支内部双倍和加交叉项。每支交叉距离要按双倍和乘二。零分支时只有一个根，和式为空，仍连通且指数为零。取两个仅含边的分支，相识别后为三顶点路径，式八给指数四。依赖图距离的根分解。不同分支的路径必经公共根，按每支非根数计对。第五页式八给出一般公式。Lean 保留分支可变大小与交叉系数",
+  "source_digest": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f",
+  "target_id": "proposition"
+}

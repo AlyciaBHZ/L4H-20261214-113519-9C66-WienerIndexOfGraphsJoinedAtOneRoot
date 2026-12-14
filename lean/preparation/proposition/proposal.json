@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "contributions",
+      "id": "source-claim",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (size : Fin p → ℕ) (parts : ∀ i : Fin p, SimpleGraph (Option (Fin (size i)))),\n    (∀ i, (parts i).Connected) →\n    let others := ∑ i, size i\n    (joinedGraph parts).Connected ∧\n    doubledWiener (joinedGraph parts) =\n      ∑ i, (doubledWiener (parts i) + 2*(others-size i)*(∑ v, (parts i).dist none v))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4b5c59e4269f6a019e2cb4a0e071ffc279bf3ae0",
+  "reading": {
+    "en": {
+      "contribution": "This identifies which terms come from pairs in different blocks.",
+      "credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+      "motivation": "This identifies which terms come from pairs in different blocks.",
+      "statement": "Identify one chosen root in each connected finite simple graph. The result is connected, and its Wiener index is the sum of the component Wiener indices plus, for each component, its root transmission times the number of nonroot vertices in all other components.",
+      "title": "Wiener index of connected graphs joined at one root"
+    },
+    "zh": {
+      "contribution": "这条公式给出位于不同块的顶点对贡献的量。",
+      "credit": "Andrey A. Dobrynin，关于逐步删除 Šoltés 顶点的研究，二〇二六年十二月 arXiv 首版。",
+      "motivation": "这条公式给出位于不同块的顶点对贡献的量。",
+      "statement": "将每个有限连通简单图指定的根识别为同一顶点。所得图连通，其维纳指数等于各块的维纳指数之和，再加上每块根的距离和乘以其他块非根顶点的总数。",
+      "title": "在同一根合并连通图后的维纳指数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-113519-9C66-WienerIndexOfGraphsJoinedAtOneRoot",
+  "review_scope": {
+    "boundary_cases": "The full deletion and the empty deletion are both included when the claim quantifies subsets. Positive size restrictions are indicated in the target.",
+    "correspondence": {
+      "conclusion": "Identify one chosen root in each connected finite simple graph. The result is connected, and its Wiener index is the sum of the component Wiener indices plus, for each component, its root transmission times the number of nonroot vertices in all other components.",
+      "correspondence": "This identifies which terms come from pairs in different blocks.",
+      "definitions": "Graph distance uses the shortest walk length. The symmetric ordered-pair sum is twice the Wiener index. Finite vertex labels specify the graph or induced subgraph in the claim.",
+      "hypotheses": "The input graphs only share their identified root. The number of nonroot vertices of each input is fixed by its finite type.",
+      "reviewer": "site-review-8ugz7IZ6Uv0Q-d_Zyt71ZlMeFQGAH0xQa8geWjyqngI",
+      "scope": "Page 5, Section 6, rooted gluing formula",
+      "source_statement": "contributions"
+    },
+    "dependencies": "Mathlib finite simple graphs, graph distance, graph isomorphism, finite types and sums.",
+    "domains": "Finite simple graphs and integer or natural-number parameters.",
+    "nonvacuity": "The eleven-cycle gives a known instance of the deletion property. The smallest displayed constructed graph has forty-one vertices.",
+    "preparer": "site-publication-4b5c59e4269f6a019e2cb4a0e071ffc279bf3ae0",
+    "reviewer": "site-review-8ugz7IZ6Uv0Q-d_Zyt71ZlMeFQGAH0xQa8geWjyqngI",
+    "source_sha256": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f",
+    "target_digest": "f04cb3a8c4d29e6db3811d1356dc746ca36e19eb5b9b8e99ad2edb80e9279095"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andrey A. Dobrynin"
+    ],
+    "locator": "Page 5, Section 6, rooted gluing formula",
+    "path": "README.md",
+    "prior_credit": "Andrey A. Dobrynin, On the Successive Removal of Šoltés Vertices, first arXiv edition, December 2026.",
+    "revision": "4b5c59e4269f6a019e2cb4a0e071ffc279bf3ae0",
+    "sha256": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f"
+  },
+  "source_digest": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f",
+  "sources": {
+    "README.md": {
+      "sha256": "fb03cef49cdf69dbc73432ef5529e605c9bdd547209d661d46a4b1d4bf81904f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen SimpleGraph\nopen scoped Sym2\n\nabbrev JoinedVertex {p : ℕ} (size : Fin p → ℕ) :=\n  Option (Σ i : Fin p, Fin (size i))\n\ndef joinedAt {p : ℕ} {size : Fin p → ℕ} (i : Fin p) (v : Option (Fin (size i))) :\n    JoinedVertex size := v.map fun j => ⟨i,j⟩\n\ndef joinedGraph {p : ℕ} {size : Fin p → ℕ}\n    (parts : ∀ i : Fin p, SimpleGraph (Option (Fin (size i)))) : SimpleGraph (JoinedVertex size) :=\n  SimpleGraph.fromEdgeSet {edge | ∃ (i : Fin p) (x y : Option (Fin (size i))),\n    (parts i).Adj x y ∧ edge = s(joinedAt i x,joinedAt i y)}\n\nnoncomputable def doubledWiener {V : Type*} [Fintype V] (G : SimpleGraph V) : ℕ :=\n  ∑ v : V, ∑ w : V, G.dist v w\n\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) (size : Fin p → ℕ) (parts : ∀ i : Fin p, SimpleGraph (Option (Fin (size i)))),\n    (∀ i, (parts i).Connected) →\n    let others := ∑ i, size i\n    (joinedGraph parts).Connected ∧\n    doubledWiener (joinedGraph parts) =\n      ∑ i, (doubledWiener (parts i) + 2*(others-size i)*(∑ v, (parts i).dist none v))\n",
+    "state": "preparing",
+    "target_digest": "f04cb3a8c4d29e6db3811d1356dc746ca36e19eb5b9b8e99ad2edb80e9279095"
+  },
+  "target_id": "proposition"
+}
